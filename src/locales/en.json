@@ -48,6 +48,10 @@
     "manageTodos": "Manage Todos",
     "appSettings": "App Settings"
   },
+  "coachmarks": {
+    "home_view_todos": "Jump straight into your todos from here.",
+    "home_settings": "Make the app yours — theme, profile, and more live in Settings."
+  },
   "todos": {
     "title": "My Todos",
     "subtitle": "Manage your tasks and stay organized",

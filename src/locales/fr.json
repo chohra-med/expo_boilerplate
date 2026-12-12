@@ -42,6 +42,10 @@
     "manageTodos": "Gérer les tâches",
     "appSettings": "Paramètres de l'application"
   },
+  "coachmarks": {
+    "home_view_todos": "Accédez directement à vos tâches ici.",
+    "home_settings": "Personnalisez l'application : thème, profil et bien plus se trouvent dans les Paramètres."
+  },
   "settings": {
     "title": "Paramètres",
     "subtitle": "Gérez vos préférences et paramètres de compte",

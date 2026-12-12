@@ -62,7 +62,7 @@ const HomeScreenComponent: React.FC = () => {
   // be a stable (memoized) array; step callbacks are held in a ref by the kit, so
   // this rarely needs deps. `buildHomeTourSteps()` routes through `selectTourSteps`
   // so switching to AI-chosen ordering later is a one-line change.
-  const tourSteps = useMemo(() => buildHomeTourSteps(), []);
+  const tourSteps = useMemo(() => buildHomeTourSteps(undefined, t), [t]);
 
   useCoachmarkTour(tourSteps, {
     tourId: HOME_TOUR_ID, // gate key (persisted once) + analytics prefix

@@ -3,13 +3,17 @@ import en from "./en.json";
 
 type Tree = { [key: string]: string | Tree };
 
-const flatten = (tree: Tree, prefix = ""): Record<string, string> =>
-  Object.entries(tree).reduce<Record<string, string>>((acc, [key, value]) => {
-    const path = `${prefix}${key}`;
-    return typeof value === "string"
-      ? { ...acc, [path]: value }
-      : { ...acc, ...flatten(value, `${path}.`) };
-  }, {});
+const flatten = (
+  tree: Tree,
+  prefix = "",
+  out: Record<string, string> = {}
+): Record<string, string> => {
+  for (const [key, value] of Object.entries(tree)) {
+    if (typeof value === "string") out[`${prefix}${key}`] = value;
+    else flatten(value, `${prefix}${key}.`, out);
+  }
+  return out;
+};
 
 const placeholders = (text: string): string[] => (text.match(/{{\s*\w+\s*}}/g) ?? []).sort();
 

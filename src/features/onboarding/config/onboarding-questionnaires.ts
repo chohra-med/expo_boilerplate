@@ -196,7 +196,7 @@ export const Onboarding_Questionnaires: Record<string, LanguageQuestionnaireConf
       },
       {
         stepId: "interests",
-        stepTitle: "Wofür interessieren Sie sich am meisten?",
+        stepTitle: "Wofür interessieren Sie sich am meisten? (Mehrfachauswahl möglich)",
         stepOptions: [
           { id: "technology", label: "Technik und Innovation", value: "technology" },
           { id: "business", label: "Wirtschaft und Finanzen", value: "business" },

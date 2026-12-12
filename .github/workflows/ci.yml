@@ -2,9 +2,9 @@ name: CI - Validate
 
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [development]
   push:
-    branches: [main, develop]
+    branches: [development]
 
 jobs:
   validate:

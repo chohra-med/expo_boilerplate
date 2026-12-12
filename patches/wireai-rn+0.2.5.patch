@@ -1,0 +1,35 @@
+diff --git a/node_modules/wireai-rn/src/hooks/useWireAIInput.ts b/node_modules/wireai-rn/src/hooks/useWireAIInput.ts
+index 407d9b1..438c20b 100644
+--- a/node_modules/wireai-rn/src/hooks/useWireAIInput.ts
++++ b/node_modules/wireai-rn/src/hooks/useWireAIInput.ts
+@@ -1,8 +1,8 @@
+ import { useCallback, useRef, useState } from "react";
+-import type { TextInput } from "react-native";
++import type { TextInputInstance } from "react-native";
+ 
+ export const useWireAIInput = (onSubmit: (text: string) => void) => {
+-  const inputRef = useRef<TextInput>(null);
++  const inputRef = useRef<TextInputInstance>(null);
+   const [inputText, setInputText] = useState("");
+ 
+   const handleSubmit = useCallback(() => {
+diff --git a/node_modules/wireai-rn/src/ui/InputField.tsx b/node_modules/wireai-rn/src/ui/InputField.tsx
+index 003e3a2..30999e7 100644
+--- a/node_modules/wireai-rn/src/ui/InputField.tsx
++++ b/node_modules/wireai-rn/src/ui/InputField.tsx
+@@ -1,5 +1,5 @@
+ import React from "react";
+-import { StyleSheet, Text, TextInput, View, type TextInput as TextInputType } from "react-native";
++import { StyleSheet, Text, TextInput, View, type TextInputInstance } from "react-native";
+ import { colors, radii, spacing, textStyles } from "../styles/tokens";
+ 
+ type InputFieldProps = {
+@@ -18,7 +18,7 @@ type InputFieldProps = {
+   onSubmitEditing?: () => void;
+ };
+ 
+-const _InputField = React.forwardRef<TextInputType, InputFieldProps>(({
++const _InputField = React.forwardRef<TextInputInstance, InputFieldProps>(({
+   value,
+   defaultValue,
+   onChangeText,

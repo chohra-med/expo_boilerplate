@@ -1,5 +1,5 @@
 module.exports = {
-  preset: '@testing-library/react-native',
+  preset: '@react-native/jest-preset',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   // Only *.test / *.spec files are suites. Keeps shared helpers (e.g.
   // src/__tests__/utils/test-utils.tsx) from being picked up as empty suites.

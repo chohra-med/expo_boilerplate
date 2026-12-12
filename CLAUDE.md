@@ -47,7 +47,7 @@ See `CLAUDE_SKILL.md` for full documentation. Skill file: `.claude/skills/mobile
 
 AI-first React Native + Expo boilerplate. Feature-first architecture designed to produce consistent, predictable code with AI coding tools. Lite version of [AI Mobile Launcher](https://www.aimobilelauncher.com/).
 
-**Stack:** Expo 55 · React Native 0.83.6 · React 19 · TypeScript strict · Redux Toolkit + RTK Query · Restyle · MMKV · Reanimated 4 · FlashList · Biome · i18next · Zod
+**Stack:** Expo 58 · React Native 0.88 · React 19.3 · TypeScript strict · Redux Toolkit + RTK Query · Restyle · MMKV · Reanimated 4 · FlashList · Biome · i18next · Zod
 
 ---
 

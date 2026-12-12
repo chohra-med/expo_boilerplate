@@ -4,9 +4,9 @@ Cross-tool context file. Read by Cursor, Antigravity, Claude Code, and any other
 
 ## Project
 
-AI-first React Native + Expo 55 boilerplate. Feature-first architecture. TypeScript strict. Lite version of [AI Mobile Launcher](https://www.aimobilelauncher.com/).
+AI-first React Native + Expo 58 boilerplate. Feature-first architecture. TypeScript strict. Lite version of [AI Mobile Launcher](https://www.aimobilelauncher.com/).
 
-**Core tech:** Expo 55 · React Native 0.83.6 · React 19 · TypeScript strict · Redux Toolkit · RTK Query · Restyle · MMKV · Reanimated 4 · FlashList · Biome
+**Core tech:** Expo 58 · React Native 0.88 · React 19.3 · TypeScript strict · Redux Toolkit · RTK Query · Restyle · MMKV · Reanimated 4 · FlashList · Biome
 
 ---
 

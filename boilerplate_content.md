@@ -8,7 +8,7 @@ Complete reference for architecture, rules, packages, and patterns. This is the 
 
 | Layer | Technology | Version |
 |---|---|---|
-| Framework | React Native + Expo | Expo 55, RN 0.83.6 |
+| Framework | React Native + Expo | Expo 58, RN 0.88 |
 | Language | TypeScript (strict) | ~5.9.2 |
 | UI/Styling | Restyle (Shopify) | ^2.4.0 |
 | State | Redux Toolkit | ^2.0.1 |

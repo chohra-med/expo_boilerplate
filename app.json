@@ -24,6 +24,7 @@
       "expo-localization",
       "expo-secure-store",
       "@react-native-firebase/app",
+      "./plugins/with-firebase-scene-app-delegate",
       "@react-native-firebase/crashlytics",
       [
         "expo-build-properties",
@@ -32,7 +33,8 @@
             "useFrameworks": "static"
           }
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "ios": {
       "supportsTablet": true,

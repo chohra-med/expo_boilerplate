@@ -2,40 +2,40 @@ export const themeColors = {
   light: {
     // Background colors
     background: "#FFFFFF",
-    backgroundSecondary: "#F9FAFB",
-    backgroundTertiary: "#F3F4F6",
+    backgroundSecondary: "#F5F7EE",
+    backgroundTertiary: "#E9EDDF",
 
     // Text colors
-    text: "#111827",
-    textSecondary: "#4B5563",
-    textTertiary: "#6B7280",
+    text: "#0C0F0A",
+    textSecondary: "#3F4638",
+    textTertiary: "#5C6453",
     textInverse: "#FFFFFF",
 
     // Primary colors
-    primary: "#3B82F6",
-    primaryLight: "#60A5FA",
-    primaryDark: "#1D4ED8",
+    primary: "#0C0F0A",
+    primaryLight: "#3F4638",
+    primaryDark: "#0C0F0A",
 
     // Secondary colors
-    secondary: "#64748B",
-    secondaryLight: "#94A3B8",
-    secondaryDark: "#334155",
+    secondary: "#3F4638",
+    secondaryLight: "#5C6453",
+    secondaryDark: "#0C0F0A",
 
     // Accent colors
-    accent: "#10B981",
-    accentLight: "#34D399",
-    accentDark: "#059669",
+    accent: "#123A2B",
+    accentLight: "#1F5A43",
+    accentDark: "#0C2A1F",
 
     // Status colors
-    success: "#10B981",
-    warning: "#F59E0B",
-    error: "#EF4444",
-    info: "#3B82F6",
+    success: "#123A2B",
+    warning: "#B45309",
+    error: "#D5322B",
+    info: "#0C0F0A",
 
     // Border colors
-    border: "#E5E7EB",
-    borderLight: "#F3F4F6",
-    borderDark: "#D1D5DB",
+    border: "#D5DAC8",
+    borderLight: "#E9EDDF",
+    borderDark: "#0C0F0A",
 
     // Shadow colors
     shadow: "#000000",
@@ -46,71 +46,71 @@ export const themeColors = {
     safeAreaHorizontal: "#FFFFFF",
 
     // Additional colors
-    primaryBackground: "#EFF6FF",
+    primaryBackground: "#E9F7B0",
     overlay: "rgba(0, 0, 0, 0.5)",
 
     // Semantic surfaces/accents used by the ported paywall feature
     surface: "#FFFFFF",
-    surfaceSecondary: "#F3F4F6",
+    surfaceSecondary: "#F5F7EE",
     accentInk: "#FFFFFF",
-    accentSoft: "#ECFDF5",
-    borderStrong: "#D1D5DB",
+    accentSoft: "#E3EDE7",
+    borderStrong: "#0C0F0A",
   },
   dark: {
     // Background colors
-    background: "#111827",
-    backgroundSecondary: "#1F2937",
-    backgroundTertiary: "#374151",
+    background: "#0C0F0A",
+    backgroundSecondary: "#171B14",
+    backgroundTertiary: "#2B3225",
 
     // Text colors
-    text: "#F9FAFB",
-    textSecondary: "#D1D5DB",
-    textTertiary: "#9CA3AF",
-    textInverse: "#111827",
+    text: "#F5F7EE",
+    textSecondary: "#C9D0BD",
+    textTertiary: "#A4AD98",
+    textInverse: "#0C0F0A",
 
     // Primary colors
-    primary: "#60A5FA",
-    primaryLight: "#93C5FD",
-    primaryDark: "#3B82F6",
+    primary: "#CCF63A",
+    primaryLight: "#DCFA7A",
+    primaryDark: "#B2D82E",
 
     // Secondary colors
-    secondary: "#9CA3AF",
-    secondaryLight: "#D1D5DB",
-    secondaryDark: "#6B7280",
+    secondary: "#A4AD98",
+    secondaryLight: "#C9D0BD",
+    secondaryDark: "#6F7864",
 
     // Accent colors
-    accent: "#34D399",
-    accentLight: "#6EE7B7",
-    accentDark: "#10B981",
+    accent: "#CCF63A",
+    accentLight: "#DCFA7A",
+    accentDark: "#B2D82E",
 
     // Status colors
-    success: "#34D399",
+    success: "#CCF63A",
     warning: "#FBBF24",
-    error: "#F87171",
-    info: "#60A5FA",
+    error: "#FF7A6B",
+    info: "#CCF63A",
 
     // Border colors
-    border: "#374151",
-    borderLight: "#4B5563",
-    borderDark: "#1F2937",
+    border: "#2B3225",
+    borderLight: "#3A4331",
+    borderDark: "#171B14",
 
     // Shadow colors
     shadow: "#000000",
 
     // Safe area colors
-    safeAreaTop: "#111827",
-    safeAreaBottom: "#111827",
-    safeAreaHorizontal: "#111827",
+    safeAreaTop: "#0C0F0A",
+    safeAreaBottom: "#0C0F0A",
+    safeAreaHorizontal: "#0C0F0A",
 
     // Additional colors
-    primaryBackground: "#1E3A8A",
+    primaryBackground: "#2B3225",
     overlay: "rgba(0, 0, 0, 0.7)",
 
     // Semantic surfaces/accents used by the ported paywall feature
-    surface: "#1F2937",
-    surfaceSecondary: "#374151",
-    accentInk: "#052E1F",
-    accentSoft: "#064E3B",
-    borderStrong: "#4B5563",
+    surface: "#171B14",
+    surfaceSecondary: "#2B3225",
+    accentInk: "#0C0F0A",
+    accentSoft: "#232A1C",
+    borderStrong: "#3A4331",
   },
 } as const;

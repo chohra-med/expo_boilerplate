@@ -33,7 +33,7 @@ describe("German paywall config", () => {
     "variant_c",
   ])("resolves variant %s in German", (variant) => {
     const config = getPaywallConfigForVariant(variant, "de");
-    expect(config.title).toBe((paywallVariantsByLanguage.de[variant].title as string) ?? de.title);
+    expect(config.title).toBe(paywallVariantsByLanguage.de[variant].title ?? de.title);
     expect(config.title).not.toBe(getPaywallConfigForVariant(variant, "en").title);
   });
 

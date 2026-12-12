@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Purchases, { type PurchasesPackage } from "react-native-purchases";
 import { analytics, EVENTS, FEATURE_NAMES, setPlanTier } from "#root/analytics";
+import { resolveSupportedLanguage } from "#root/config/supported-languages";
 import { completeOnboarding } from "#root/features/onboarding/store/onboarding-slice";
 import { wireOnboardingStorage } from "#root/features/onboarding/services/wire-onboarding-storage";
 import { logger } from "#root/services/logging";
@@ -62,10 +63,7 @@ const _PaywallScreen: React.FC<PaywallScreenProps> = ({ onboarding = false }) =>
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const currentLanguage = useMemo(() => {
-    const lang = i18n.language || "en";
-    return lang.startsWith("fr") ? "fr" : "en";
-  }, [i18n.language]);
+  const currentLanguage = useMemo(() => resolveSupportedLanguage(i18n.language), [i18n.language]);
 
   const paywallConfig = useMemo(
     () => getPaywallConfigForVariant(paywallVariant, currentLanguage),

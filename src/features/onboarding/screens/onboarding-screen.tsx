@@ -1,6 +1,7 @@
 import type React from "react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import { Box, Button, IconButton, SafeArea } from "#root/ui/components";
 import { ConfigurableQuestionnaire } from "../components/configurable-questionnaire";
 import { OnboardingStepComponent } from "../components/onboarding-step";
@@ -72,7 +73,7 @@ export const OnboardingScreen: React.FC = () => {
    * @param language - The selected language code
    */
   const handleLanguageChange = useCallback(
-    (language: "en" | "fr") => {
+    (language: SupportedLanguage) => {
       setLanguage(language);
     },
     [setLanguage]
@@ -137,6 +138,12 @@ export const OnboardingScreen: React.FC = () => {
             title={t("onboarding.buttons.french")}
             onPress={() => handleLanguageChange("fr")}
             buttonTypeVariant={currentLanguage === "fr" ? "primary" : "outline"}
+            buttonSizeVariant="small"
+          />
+          <Button
+            title={t("onboarding.buttons.german")}
+            onPress={() => handleLanguageChange("de")}
+            buttonTypeVariant={currentLanguage === "de" ? "primary" : "outline"}
             buttonSizeVariant="small"
           />
         </Box>

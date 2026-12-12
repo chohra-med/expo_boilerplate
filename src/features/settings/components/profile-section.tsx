@@ -146,7 +146,7 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                   {user?.avatar ? (
                     <Image source={{ uri: user.avatar }} style={profileStyles.avatarImage} />
                   ) : (
-                    <Icon name="person" size={layoutConstants.iconSize.large} color="white" />
+                    <Icon name="person" size={layoutConstants.iconSize.large} color="textInverse" />
                   )}
                 </Box>
               </Animated.View>

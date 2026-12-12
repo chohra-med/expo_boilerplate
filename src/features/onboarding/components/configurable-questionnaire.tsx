@@ -1,8 +1,9 @@
 import type React from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, TextInput } from "react-native";
 import { Box, Button, Text } from "#root/ui/components";
+import { useTheme } from "#root/ui/style/theme-provider";
 import type { QuestionnaireStep } from "../types";
 import { configurableQuestionnaireStyles } from "./configurable-questionnaire.styles";
 
@@ -26,6 +27,18 @@ export const ConfigurableQuestionnaire: React.FC<ConfigurableQuestionnaireProps>
   showSkip = true,
 }) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const textInputStyle = useMemo(
+    () => [
+      configurableQuestionnaireStyles.textInput,
+      {
+        borderColor: theme.colors.border,
+        backgroundColor: theme.colors.surface,
+        color: theme.colors.text,
+      },
+    ],
+    [theme]
+  );
   const [otherText, setOtherText] = useState("");
   const [localAnswers, setLocalAnswers] = useState<string[]>(
     Array.isArray(selectedAnswers) ? selectedAnswers : selectedAnswers ? [selectedAnswers] : []
@@ -173,7 +186,8 @@ export const ConfigurableQuestionnaire: React.FC<ConfigurableQuestionnaireProps>
                 placeholder={
                   questionnaire.otherOptionPlaceholder || t("onboarding.buttons.pleaseSpecify")
                 }
-                style={configurableQuestionnaireStyles.textInput}
+                style={textInputStyle}
+                placeholderTextColor={theme.colors.textTertiary}
                 multiline
                 numberOfLines={2}
               />

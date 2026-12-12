@@ -76,6 +76,13 @@ describe("coachmark copy lives in the locale files", () => {
     }
   });
 
+  it.each(["fr", "de"])("keeps every %s coachmark no longer than its English twin", (code) => {
+    for (const feature of HOME_COACHMARKS) {
+      const text = locales[code].coachmarks?.[feature.id] ?? "";
+      expect(text.length).toBeLessThanOrEqual(feature.message.length);
+    }
+  });
+
   it("renders every step message through the translator", () => {
     const t = (key: string) => `T:${key}`;
     const steps = buildHomeTourSteps(undefined, t);

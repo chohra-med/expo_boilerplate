@@ -268,7 +268,7 @@ const _PaywallView: React.FC<PaywallViewProps> = ({
     return (
       <ImageBackground
         source={{ uri: config.backgroundImage }}
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         resizeMode="cover"
       >
         <SafeArea flex={1} backgroundColor="background">

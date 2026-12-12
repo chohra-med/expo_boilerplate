@@ -3,6 +3,8 @@
   "compilerOptions": {
     "strict": true,
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "types": ["jest", "node"],
     "paths": {
       "#root/*": ["./src/*"],
       "#features/*": ["./src/features/*"],

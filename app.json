@@ -32,7 +32,8 @@
             "useFrameworks": "static"
           }
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "ios": {
       "supportsTablet": true,

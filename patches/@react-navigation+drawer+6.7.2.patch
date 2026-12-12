@@ -1,0 +1,116 @@
+diff --git a/node_modules/@react-navigation/drawer/lib/commonjs/views/legacy/Drawer.js b/node_modules/@react-navigation/drawer/lib/commonjs/views/legacy/Drawer.js
+index 6904d60..c92049a 100644
+--- a/node_modules/@react-navigation/drawer/lib/commonjs/views/legacy/Drawer.js
++++ b/node_modules/@react-navigation/drawer/lib/commonjs/views/legacy/Drawer.js
+@@ -97,13 +97,13 @@ class DrawerView extends React.Component {
+   }
+   handleEndInteraction = () => {
+     if (this.interactionHandle !== undefined) {
+-      _reactNative.InteractionManager.clearInteractionHandle(this.interactionHandle);
++      _reactNative.InteractionManager?.clearInteractionHandle?.(this.interactionHandle);
+       this.interactionHandle = undefined;
+     }
+   };
+   handleStartInteraction = () => {
+     if (this.interactionHandle === undefined) {
+-      this.interactionHandle = _reactNative.InteractionManager.createInteractionHandle();
++      this.interactionHandle = _reactNative.InteractionManager?.createInteractionHandle?.();
+     }
+   };
+   getDrawerWidth = () => {
+diff --git a/node_modules/@react-navigation/drawer/lib/commonjs/views/modern/Drawer.js b/node_modules/@react-navigation/drawer/lib/commonjs/views/modern/Drawer.js
+index 54263d6..6303eab 100644
+--- a/node_modules/@react-navigation/drawer/lib/commonjs/views/modern/Drawer.js
++++ b/node_modules/@react-navigation/drawer/lib/commonjs/views/modern/Drawer.js
+@@ -78,11 +78,11 @@ function Drawer(_ref) {
+   }, [isOpen, hideStatusBarOnOpen, statusBarAnimation, hideStatusBar]);
+   const interactionHandleRef = React.useRef(null);
+   const startInteraction = () => {
+-    interactionHandleRef.current = _reactNative.InteractionManager.createInteractionHandle();
++    interactionHandleRef.current = _reactNative.InteractionManager?.createInteractionHandle?.();
+   };
+   const endInteraction = () => {
+     if (interactionHandleRef.current != null) {
+-      _reactNative.InteractionManager.clearInteractionHandle(interactionHandleRef.current);
++      _reactNative.InteractionManager?.clearInteractionHandle?.(interactionHandleRef.current);
+       interactionHandleRef.current = null;
+     }
+   };
+diff --git a/node_modules/@react-navigation/drawer/lib/module/views/legacy/Drawer.js b/node_modules/@react-navigation/drawer/lib/module/views/legacy/Drawer.js
+index 9792719..969fdf0 100644
+--- a/node_modules/@react-navigation/drawer/lib/module/views/legacy/Drawer.js
++++ b/node_modules/@react-navigation/drawer/lib/module/views/legacy/Drawer.js
+@@ -88,13 +88,13 @@ export default class DrawerView extends React.Component {
+   }
+   handleEndInteraction = () => {
+     if (this.interactionHandle !== undefined) {
+-      InteractionManager.clearInteractionHandle(this.interactionHandle);
++      InteractionManager?.clearInteractionHandle?.(this.interactionHandle);
+       this.interactionHandle = undefined;
+     }
+   };
+   handleStartInteraction = () => {
+     if (this.interactionHandle === undefined) {
+-      this.interactionHandle = InteractionManager.createInteractionHandle();
++      this.interactionHandle = InteractionManager?.createInteractionHandle?.();
+     }
+   };
+   getDrawerWidth = () => {
+diff --git a/node_modules/@react-navigation/drawer/lib/module/views/modern/Drawer.js b/node_modules/@react-navigation/drawer/lib/module/views/modern/Drawer.js
+index 3aa1baa..4a372d1 100644
+--- a/node_modules/@react-navigation/drawer/lib/module/views/modern/Drawer.js
++++ b/node_modules/@react-navigation/drawer/lib/module/views/modern/Drawer.js
+@@ -69,11 +69,11 @@ export default function Drawer(_ref) {
+   }, [isOpen, hideStatusBarOnOpen, statusBarAnimation, hideStatusBar]);
+   const interactionHandleRef = React.useRef(null);
+   const startInteraction = () => {
+-    interactionHandleRef.current = InteractionManager.createInteractionHandle();
++    interactionHandleRef.current = InteractionManager?.createInteractionHandle?.();
+   };
+   const endInteraction = () => {
+     if (interactionHandleRef.current != null) {
+-      InteractionManager.clearInteractionHandle(interactionHandleRef.current);
++      InteractionManager?.clearInteractionHandle?.(interactionHandleRef.current);
+       interactionHandleRef.current = null;
+     }
+   };
+diff --git a/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx b/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
+index dd4ae41..6b9415d 100644
+--- a/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/legacy/Drawer.tsx
+@@ -121,14 +121,14 @@ export default class DrawerView extends React.Component<DrawerProps> {
+ 
+   private handleEndInteraction = () => {
+     if (this.interactionHandle !== undefined) {
+-      InteractionManager.clearInteractionHandle(this.interactionHandle);
++      InteractionManager?.clearInteractionHandle?.(this.interactionHandle);
+       this.interactionHandle = undefined;
+     }
+   };
+ 
+   private handleStartInteraction = () => {
+     if (this.interactionHandle === undefined) {
+-      this.interactionHandle = InteractionManager.createInteractionHandle();
++      this.interactionHandle = InteractionManager?.createInteractionHandle?.();
+     }
+   };
+ 
+diff --git a/node_modules/@react-navigation/drawer/src/views/modern/Drawer.tsx b/node_modules/@react-navigation/drawer/src/views/modern/Drawer.tsx
+index 57af20c..52ed4cf 100644
+--- a/node_modules/@react-navigation/drawer/src/views/modern/Drawer.tsx
++++ b/node_modules/@react-navigation/drawer/src/views/modern/Drawer.tsx
+@@ -115,12 +115,12 @@ export default function Drawer({
+   const interactionHandleRef = React.useRef<number | null>(null);
+ 
+   const startInteraction = () => {
+-    interactionHandleRef.current = InteractionManager.createInteractionHandle();
++    interactionHandleRef.current = InteractionManager?.createInteractionHandle?.();
+   };
+ 
+   const endInteraction = () => {
+     if (interactionHandleRef.current != null) {
+-      InteractionManager.clearInteractionHandle(interactionHandleRef.current);
++      InteractionManager?.clearInteractionHandle?.(interactionHandleRef.current);
+       interactionHandleRef.current = null;
+     }
+   };

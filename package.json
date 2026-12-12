@@ -21,7 +21,8 @@
     "type:check": "tsc --noEmit",
     "validate": "yarn type:check && yarn lint:check && yarn test:ci",
     "validate:quick": "yarn type:check && yarn lint:check",
-    "clean": "rm -rf node_modules/.cache coverage dist .expo/web/cache"
+    "clean": "rm -rf node_modules/.cache coverage dist .expo/web/cache",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@biomejs/biome": "^2.4.12",
@@ -83,6 +84,7 @@
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
     "jsdom": "^24.0.0",
+    "patch-package": "^8.0.1",
     "react-test-renderer": "19.1.0",
     "ts-jest": "^29.4.9",
     "typescript": "~6.0.3",

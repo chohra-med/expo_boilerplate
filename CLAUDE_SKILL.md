@@ -64,7 +64,7 @@ Every file the skill generates:
 > /mobilelauncher orient
 
 ## MobileLauncher LT — Orientation
-Expo: 55 · React Native: 0.83.6 · React: 19
+Expo: 58 · React Native: 0.88 · React: 19.3
 Features: auth, home, onboarding, settings, todos
 ...
 

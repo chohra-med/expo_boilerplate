@@ -6,7 +6,7 @@
 
 _Part of [**Wire AI**](https://getwireai.com), the AI-native growth engineer for mobile apps._
 
-Feature-first architecture, TypeScript strict, auth, i18n, theming, Redux Toolkit, and Expo SDK 54 with the New Architecture. Structured so Cursor, Claude Code, and Antigravity generate consistent code without hallucinating your patterns.
+Feature-first architecture, TypeScript strict, auth, i18n, theming, Redux Toolkit, and Expo SDK 58 with the New Architecture. Structured so Cursor, Claude Code, and Antigravity generate consistent code without hallucinating your patterns.
 
 [![license](https://img.shields.io/github/license/chohra-med/expo_boilerplate.svg)](LICENSE)
 [![stars](https://img.shields.io/github/stars/chohra-med/expo_boilerplate.svg?style=social)](https://github.com/chohra-med/expo_boilerplate)
@@ -127,7 +127,7 @@ src/
 
 ## 🛠️ Tech Stack
 
-- **React Native** with Expo SDK 55 + New Architecture
+- **React Native** with Expo SDK 58 + New Architecture
 - **TypeScript** — strict mode, no implicit any
 - **Redux Toolkit** — state management
 - **RTK Query** — data fetching and caching
@@ -194,7 +194,7 @@ One set of rules. Every tool, every session, every engineer.
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js 22.13 or higher (an Expo SDK 58 requirement)
 - Yarn package manager
 - Expo CLI
 - iOS Simulator or Android Emulator
@@ -228,6 +228,49 @@ yarn android
 # Web
 yarn web
 ```
+
+---
+
+## ⬆️ Upgrading Expo
+
+This repo went from Expo SDK 55 to 58 one SDK at a time (55 to 56, 56 to 57, 57 to 58), with one commit per hop and the same checks run before the first hop and after each one. Skipping SDKs is how upgrades turn into a week of guessing which of 40 changes broke the build.
+
+It was done with the [expo-sdk-upgrade](https://github.com/chohra-med/expo-sdk-upgrade-skill) agent skill. A fork can do the same, either by asking your coding agent to use that skill, or by hand:
+
+```bash
+# 0. Baseline on the SDK you are on. Write the numbers down.
+yarn install --frozen-lockfile
+npx expo-doctor
+npx tsc --noEmit
+yarn lint
+yarn test
+npx expo export --platform ios
+npx expo export --platform android
+
+# 1. One hop (repeat per SDK: 56, then 57, then 58)
+yarn add expo@^<next-sdk>.0.0
+npx expo install --fix          # aligns every Expo and React Native package to the new SDK
+rm -rf node_modules && yarn install --frozen-lockfile   # a clean install, not the incremental one
+
+# 2. Same checks as the baseline, plus
+npx expo install --check        # must report "Dependencies are up to date"
+
+# 3. Fix what broke, commit the hop, then go to the next SDK
+```
+
+Before the hop into SDK 58, check that Node is 22.13 or higher. The Firebase config plugins in `app.json` need your own `google-services.json` and `GoogleService-Info.plist` to run `npx expo prebuild`, so the native build is not covered by these checks.
+
+What changed in this repo for 55 to 58, in case your fork hits the same walls:
+
+| Hop | What broke | Fix |
+|---|---|---|
+| 56 | TypeScript 6 rejects `baseUrl` without a flag, and no longer loads `@types/*` on its own | `ignoreDeprecations` and `types` in `tsconfig.json` |
+| 56 | `StyleSheet.absoluteFillObject` is gone in React Native 0.85 | `StyleSheet.absoluteFill` in `paywall-view.tsx` |
+| 56 | Jest preset moved out of React Native | add `@react-native/jest-preset` |
+| 58 | `react-native/jest-preset` is no longer exported | `preset: '@react-native/jest-preset'` in `jest.config.js` |
+| 58 | `TextInput` and `View` are no longer class types, so `forwardRef<TextInput>` and `RefObject<View>` stop type-checking | `React.ComponentRef<typeof TextInput>` in `input.tsx`, a restated ref type in `home-screen.tsx` |
+
+Dependency added: `@react-native/jest-preset` (dev), because Expo's `jest-expo` requires it as a peer now that React Native no longer ships its own Jest preset.
 
 ---
 

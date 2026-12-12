@@ -10,7 +10,7 @@ AI-first React Native + Expo boilerplate. Feature-first architecture, built so t
 produce consistent, predictable code instead of a new idiom every session. Lite (MIT) version of
 [AI Mobile Launcher](https://www.aimobilelauncher.com/).
 
-Stack: Expo 55, React Native 0.83.6, React 19, TypeScript strict, Redux Toolkit + RTK Query,
+Stack: Expo 58, React Native 0.88, React 19.3, TypeScript strict, Redux Toolkit + RTK Query,
 Restyle, MMKV, Reanimated 4, FlashList, Biome, i18next, Zod.
 
 ## Read the rules before you write code

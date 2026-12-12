@@ -29,7 +29,7 @@ export interface InputProps {
   inputSizeVariant?: "small" | "medium" | "large";
 }
 
-export const Input = forwardRef<TextInput, InputProps>(
+export const Input = forwardRef<React.ComponentRef<typeof TextInput>, InputProps>(
   (
     {
       label,

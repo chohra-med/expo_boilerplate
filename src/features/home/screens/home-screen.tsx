@@ -55,8 +55,14 @@ const HomeScreenComponent: React.FC = () => {
   // ── Guided tour (@wireai/activation/coachmarks) ──────────────────────────────
   // Register the two most prominent interactive elements as tour anchors. The ids
   // MUST match the `anchorId`s declared in the feature map (src/config/coachmarks.ts).
-  const viewTodosAnchor = useCoachmarkAnchor("home_view_todos");
-  const settingsAnchor = useCoachmarkAnchor("home_settings");
+  // RN 0.88 made `View` a function component, so the kit's `RefObject<View>` no longer
+  // fits a View `ref`. Same object at runtime; only the type is restated.
+  const viewTodosAnchor = useCoachmarkAnchor("home_view_todos") as unknown as React.RefObject<
+    React.ComponentRef<typeof View>
+  >;
+  const settingsAnchor = useCoachmarkAnchor("home_settings") as unknown as React.RefObject<
+    React.ComponentRef<typeof View>
+  >;
 
   // The first-run tour: the whole home feature map, in declared order. Steps must
   // be a stable (memoized) array; step callbacks are held in a ref by the kit, so

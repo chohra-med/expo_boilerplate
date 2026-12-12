@@ -60,7 +60,8 @@
       "title": "Langue",
       "description": "Choisissez votre langue préférée",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     },
     "logout": "Déconnexion",
     "profile": {
@@ -127,7 +128,8 @@
       "next": "Suivant →",
       "done": "Terminé",
       "selectAll": "Sélectionner tout ce qui s'applique",
-      "pleaseSpecify": "Veuillez préciser..."
+      "pleaseSpecify": "Veuillez préciser...",
+      "german": "Deutsch"
     }
   },
   "wire": {

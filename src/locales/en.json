@@ -83,7 +83,8 @@
       "title": "Language",
       "description": "Choose your preferred language",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     },
     "logout": "Logout",
     "profile": {
@@ -152,7 +153,8 @@
       "selectAll": "Select all that apply",
       "pleaseSpecify": "Please specify...",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     }
   },
   "wire": {

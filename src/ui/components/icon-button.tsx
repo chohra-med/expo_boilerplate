@@ -1,5 +1,6 @@
 import type React from "react";
 import { ActivityIndicator, TouchableOpacity } from "react-native";
+import { useTheme } from "../style/theme-provider";
 import { Box } from "./box";
 import { Icon } from "./icon";
 
@@ -28,6 +29,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
   accessibilityLabel,
   accessibilityHint,
 }) => {
+  const { theme } = useTheme();
   const getVariantProps = () => {
     switch (buttonTypeVariant) {
       case "primary":
@@ -133,7 +135,9 @@ export const IconButton: React.FC<IconButtonProps> = ({
         {loading ? (
           <ActivityIndicator
             size="small"
-            color={buttonTypeVariant === "primary" ? "#FFFFFF" : "#3B82F6"}
+            color={
+              buttonTypeVariant === "primary" ? theme.colors.textInverse : theme.colors.primary
+            }
           />
         ) : (
           <Icon name={iconName} size={getIconSize()} color={getIconColor()} />

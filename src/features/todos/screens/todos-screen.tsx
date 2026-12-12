@@ -175,7 +175,7 @@ export const TodosScreen: React.FC = () => {
         <Box gap="lg" flex={1}>
           {/* Stats Cards */}
           <Box flexDirection="row" gap="md">
-            <Card variant="elevated" flex={1} padding="md">
+            <Card variant="filled" flex={1} padding="md">
               <Box alignItems="center">
                 <Text variant="h3" color="primary">
                   {todosCount.active}
@@ -185,7 +185,7 @@ export const TodosScreen: React.FC = () => {
                 </Text>
               </Box>
             </Card>
-            <Card variant="elevated" flex={1} padding="md">
+            <Card variant="filled" flex={1} padding="md">
               <Box alignItems="center">
                 <Text variant="h3" color="success">
                   {todosCount.completed}

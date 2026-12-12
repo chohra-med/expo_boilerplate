@@ -120,7 +120,7 @@ export const QuestionnaireDetailView: React.FC<QuestionnaireDetailViewProps> = (
                 justifyContent="center"
                 marginRight="md"
               >
-                <Text variant="h6" color="white" fontWeight="bold">
+                <Text variant="h6" color="textInverse" fontWeight="bold">
                   {index + 1}
                 </Text>
               </Box>
@@ -176,7 +176,7 @@ export const QuestionnaireDetailView: React.FC<QuestionnaireDetailViewProps> = (
                         paddingVertical="xs"
                         borderRadius="sm"
                       >
-                        <Text variant="bodySmall" color="white">
+                        <Text variant="bodySmall" color="textInverse">
                           {option ? option.label : ans}
                         </Text>
                       </Box>
@@ -247,13 +247,13 @@ export const QuestionnaireDetailView: React.FC<QuestionnaireDetailViewProps> = (
                     <Icon
                       name="checkmark-circle"
                       size={layoutConstants.iconSize.medium}
-                      color="white"
+                      color="textInverse"
                     />
-                    <Text variant="h4" color="white" marginLeft="sm">
+                    <Text variant="h4" color="textInverse" marginLeft="sm">
                       {t("settings.profile.questionnaireComplete")}
                     </Text>
                   </Box>
-                  <Text variant="body" color="white" opacity={0.9}>
+                  <Text variant="body" color="textInverse" opacity={0.9}>
                     {t("settings.profile.questionnaireCompleteDescription", {
                       count: questionnaireEntries.length,
                     })}

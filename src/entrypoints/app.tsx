@@ -1,11 +1,16 @@
-import { NavigationContainer, type NavigationContainerRef } from "@react-navigation/native";
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+  type NavigationContainerRef,
+} from "@react-navigation/native";
 import { useLifecycleEvents } from "@wireai/activation";
 import { CoachmarkProvider } from "@wireai/activation/coachmarks";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import type React from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -46,7 +51,24 @@ const AppContent: React.FC = () => {
   const { onScreenChange } = useScreenTracking();
 
   // Brand color for the coachmark ring + tooltip.
-  const { theme } = useTheme();
+  const { theme, resolvedColorScheme } = useTheme();
+
+  // Navigation draws its own background between screens: give it the resolved theme so it
+  // never flashes white in dark mode.
+  const navigationTheme = useMemo(() => {
+    const base = resolvedColorScheme === "dark" ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: theme.colors.primary,
+        background: theme.colors.background,
+        card: theme.colors.surface,
+        text: theme.colors.text,
+        border: theme.colors.border,
+      },
+    };
+  }, [resolvedColorScheme, theme]);
 
   const [fontsLoaded] = useFonts({
     // "Inter-Regular": require("../../assets/fonts/Inter-Regular.ttf"),
@@ -90,9 +112,13 @@ const AppContent: React.FC = () => {
             accentColor={theme.colors.primary}
             isTestingCoachmark={IS_TESTING_COACHMARK}
           >
-            <NavigationContainer ref={navigationRef} onStateChange={handleNavigationStateChange}>
+            <NavigationContainer
+              ref={navigationRef}
+              theme={navigationTheme}
+              onStateChange={handleNavigationStateChange}
+            >
               <RootStackNavigator />
-              <StatusBar style="auto" />
+              <StatusBar style={resolvedColorScheme === "dark" ? "light" : "dark"} />
             </NavigationContainer>
           </CoachmarkProvider>
         </SafeAreaProvider>

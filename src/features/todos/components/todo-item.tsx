@@ -66,7 +66,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({ todo, onToggleComplete, isCo
             alignItems="center"
             justifyContent="center"
           >
-            {isCompleted && <Icon name="checkmark" size={16} color="white" />}
+            {isCompleted && <Icon name="checkmark" size={16} color="textInverse" />}
           </Box>
 
           <Box flex={1}>

@@ -3,12 +3,19 @@ import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 import { useAppSelector } from "#root/store/store";
+import {
+  type ColorSchemeMode,
+  type ResolvedColorScheme,
+  resolveColorScheme,
+} from "./resolve-color-scheme";
 import { darkTheme, lightTheme, type Theme } from "./theme";
 
 interface ThemeContextType {
   theme: Theme;
-  colorScheme: "light" | "dark" | "system";
-  setColorScheme: (scheme: "light" | "dark" | "system") => void;
+  colorScheme: ColorSchemeMode;
+  /** The scheme actually drawn: "system" already resolved against the phone. */
+  resolvedColorScheme: ResolvedColorScheme;
+  setColorScheme: (scheme: ColorSchemeMode) => void;
   toggleTheme: () => void;
 }
 
@@ -29,17 +36,10 @@ interface ThemeProviderProps {
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const systemColorScheme = useColorScheme();
   const appTheme = useAppSelector((state) => state.app.theme);
-  const [colorScheme, setColorScheme] = useState<"light" | "dark" | "system">("system");
+  const [colorScheme, setColorScheme] = useState<ColorSchemeMode>("system");
 
-  // Determine the actual theme to use
-  const getActualTheme = () => {
-    if (colorScheme === "system") {
-      return systemColorScheme === "dark" ? darkTheme : lightTheme;
-    }
-    return colorScheme === "dark" ? darkTheme : lightTheme;
-  };
-
-  const theme = getActualTheme() as Theme;
+  const resolvedColorScheme = resolveColorScheme(colorScheme, systemColorScheme);
+  const theme = (resolvedColorScheme === "dark" ? darkTheme : lightTheme) as Theme;
 
   const toggleTheme = () => {
     setColorScheme((current) => {
@@ -57,6 +57,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const contextValue: ThemeContextType = {
     theme,
     colorScheme,
+    resolvedColorScheme,
     setColorScheme,
     toggleTheme,
   };

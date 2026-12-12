@@ -4,6 +4,7 @@ import type React from "react";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import { SelectionButton } from "#root/features/settings/components/selection-button";
 import { WireDemoOnboarding } from "#root/features/wire";
 import type { SettingsStackParamList } from "#root/navigation/routes";
@@ -38,8 +39,8 @@ export const MainSettingsScreen: React.FC = () => {
    * @param value - The selected language value
    */
   const handleLanguageSelect = useCallback(
-    (value: string) => {
-      setLanguage(value as "en" | "fr");
+    (value: SupportedLanguage) => {
+      setLanguage(value);
     },
     [setLanguage]
   );
@@ -133,6 +134,12 @@ export const MainSettingsScreen: React.FC = () => {
                   label={t("settings.language.french")}
                   isSelected={language === "fr"}
                   onPress={() => handleLanguageSelect("fr")}
+                />
+                <SelectionButton
+                  iconName="language"
+                  label={t("settings.language.german")}
+                  isSelected={language === "de"}
+                  onPress={() => handleLanguageSelect("de")}
                 />
               </Box>
             </Box>

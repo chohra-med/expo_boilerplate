@@ -42,6 +42,10 @@
     "manageTodos": "Gérer les tâches",
     "appSettings": "Paramètres de l'application"
   },
+  "coachmarks": {
+    "home_view_todos": "Accédez directement à vos tâches ici.",
+    "home_settings": "Thème, profil et plus : tout est dans les Paramètres."
+  },
   "settings": {
     "title": "Paramètres",
     "subtitle": "Gérez vos préférences et paramètres de compte",
@@ -60,7 +64,8 @@
       "title": "Langue",
       "description": "Choisissez votre langue préférée",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     },
     "logout": "Déconnexion",
     "profile": {
@@ -127,7 +132,8 @@
       "next": "Suivant →",
       "done": "Terminé",
       "selectAll": "Sélectionner tout ce qui s'applique",
-      "pleaseSpecify": "Veuillez préciser..."
+      "pleaseSpecify": "Veuillez préciser...",
+      "german": "Deutsch"
     }
   },
   "wire": {

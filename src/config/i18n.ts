@@ -4,6 +4,7 @@ import { initReactI18next } from "react-i18next";
 import "intl-pluralrules";
 
 // Import translation files
+import de from "../locales/de.json";
 import en from "../locales/en.json";
 import fr from "../locales/fr.json";
 
@@ -13,6 +14,9 @@ const resources = {
   },
   fr: {
     translation: fr,
+  },
+  de: {
+    translation: de,
   },
 };
 

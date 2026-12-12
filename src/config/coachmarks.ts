@@ -72,6 +72,14 @@ export const HOME_COACHMARKS: CoachmarkFeature[] = [
  * Pass nothing for the current behavior (full catalog, declared order). When the
  * AI-selection phase lands, forward the backend's chosen id list:
  *   buildHomeTourSteps(plan.coachmarks)
+ *
+ * Pass the i18n `t` to render each message from the locale files (key
+ * `coachmarks.<step id>`); the `message` in the catalog is the English default.
  */
-export const buildHomeTourSteps = (selection?: string[]): CoachmarkFeature[] =>
-  selectTourSteps(HOME_COACHMARKS, selection);
+export const buildHomeTourSteps = (
+  selection?: string[],
+  t?: (key: string) => string
+): CoachmarkFeature[] => {
+  const steps = selectTourSteps(HOME_COACHMARKS, selection);
+  return t ? steps.map((step) => ({ ...step, message: t(`coachmarks.${step.id}`) })) : steps;
+};

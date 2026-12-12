@@ -20,6 +20,9 @@ jest.mock("@wireai/activation/coachmarks", () => ({
   },
 }));
 
+import de from "../locales/de.json";
+import en from "../locales/en.json";
+import fr from "../locales/fr.json";
 import { buildHomeTourSteps, HOME_COACHMARKS, HOME_TOUR_ID } from "./coachmarks";
 
 describe("HOME_COACHMARKS catalog", () => {
@@ -55,5 +58,34 @@ describe("buildHomeTourSteps", () => {
   it("skips selection ids that are not in the catalog", () => {
     const steps = buildHomeTourSteps(["home_settings", "does_not_exist"]);
     expect(steps.map((s) => s.id)).toEqual(["home_settings"]);
+  });
+});
+
+describe("coachmark copy lives in the locale files", () => {
+  const locales = { en, fr, de } as Record<string, { coachmarks?: Record<string, string> }>;
+
+  it.each(Object.keys(locales))("%s has a non-empty string for every coachmark id", (code) => {
+    for (const feature of HOME_COACHMARKS) {
+      expect(locales[code].coachmarks?.[feature.id]?.trim()).toBeTruthy();
+    }
+  });
+
+  it("keeps the English wording of the catalog identical to en.json", () => {
+    for (const feature of HOME_COACHMARKS) {
+      expect(en.coachmarks[feature.id as keyof typeof en.coachmarks]).toBe(feature.message);
+    }
+  });
+
+  it.each(["fr", "de"])("keeps every %s coachmark no longer than its English twin", (code) => {
+    for (const feature of HOME_COACHMARKS) {
+      const text = locales[code].coachmarks?.[feature.id] ?? "";
+      expect(text.length).toBeLessThanOrEqual(feature.message.length);
+    }
+  });
+
+  it("renders every step message through the translator", () => {
+    const t = (key: string) => `T:${key}`;
+    const steps = buildHomeTourSteps(undefined, t);
+    expect(steps.map((s) => s.message)).toEqual(HOME_COACHMARKS.map((f) => `T:coachmarks.${f.id}`));
   });
 });

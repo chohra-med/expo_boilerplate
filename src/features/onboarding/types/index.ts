@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from "#root/config/supported-languages";
+
 export interface OnboardingStep {
   id: string;
   title: string;
@@ -43,7 +45,7 @@ export interface OnboardingState {
   isCompleted: boolean;
   questionnaireAnswers: Record<string, string | string[]>;
   userPreferences: UserPreferences;
-  currentLanguage: "en" | "fr";
+  currentLanguage: SupportedLanguage;
 }
 
 export interface OnboardingData {

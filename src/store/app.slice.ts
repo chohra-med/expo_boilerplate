@@ -1,9 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { getDeviceLanguage } from "#root/config/device-language";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 
 export interface AppState {
   isInitialized: boolean;
   theme: "light" | "dark" | "system";
-  language: string;
+  language: SupportedLanguage;
   isOnline: boolean;
   lastActiveTime: number | null;
 }
@@ -11,7 +13,7 @@ export interface AppState {
 const initialState: AppState = {
   isInitialized: false,
   theme: "system",
-  language: "en",
+  language: getDeviceLanguage(),
   isOnline: true,
   lastActiveTime: null,
 };
@@ -26,7 +28,7 @@ const appSlice = createSlice({
     setTheme: (state, action: PayloadAction<"light" | "dark" | "system">) => {
       state.theme = action.payload;
     },
-    setLanguage: (state, action: PayloadAction<string>) => {
+    setLanguage: (state, action: PayloadAction<SupportedLanguage>) => {
       state.language = action.payload;
     },
     setOnlineStatus: (state, action: PayloadAction<boolean>) => {
@@ -38,7 +40,7 @@ const appSlice = createSlice({
     resetApp: (state) => {
       state.isInitialized = false;
       state.theme = "system";
-      state.language = "en";
+      state.language = getDeviceLanguage();
       state.isOnline = true;
       state.lastActiveTime = null;
     },

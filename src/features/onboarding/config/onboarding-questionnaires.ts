@@ -165,11 +165,76 @@ export const Onboarding_Questionnaires: Record<string, LanguageQuestionnaireConf
       },
     ],
   },
+  de: {
+    steps: [
+      {
+        stepId: "primary_use_case",
+        stepTitle: "Wofür möchten Sie diese App hauptsächlich nutzen?",
+        stepOptions: [
+          { id: "personal", label: "Privat", value: "personal" },
+          { id: "work", label: "Arbeit und Produktivität", value: "work" },
+          { id: "entertainment", label: "Unterhaltung", value: "entertainment" },
+          { id: "education", label: "Bildung und Lernen", value: "education" },
+          { id: "fitness", label: "Gesundheit und Fitness", value: "fitness" },
+          { id: "social", label: "Soziale Netzwerke und Kommunikation", value: "social" },
+        ],
+        multiple: false,
+        isSkippable: true,
+      },
+      {
+        stepId: "app_usage_frequency",
+        stepTitle: "Wie oft nutzen Sie mobile Apps?",
+        stepOptions: [
+          { id: "multiple_daily", label: "Mehrmals täglich", value: "multiple_daily" },
+          { id: "once_daily", label: "Ein- bis zweimal täglich", value: "once_daily" },
+          { id: "few_weekly", label: "Ein paar Mal pro Woche", value: "few_weekly" },
+          { id: "occasionally", label: "Gelegentlich", value: "occasionally" },
+          { id: "rarely", label: "Selten", value: "rarely" },
+        ],
+        multiple: false,
+        isSkippable: true,
+      },
+      {
+        stepId: "interests",
+        stepTitle: "Wofür interessieren Sie sich am meisten? (Mehrfachauswahl möglich)",
+        stepOptions: [
+          { id: "technology", label: "Technik und Innovation", value: "technology" },
+          { id: "business", label: "Wirtschaft und Finanzen", value: "business" },
+          { id: "lifestyle", label: "Lifestyle und Wohlbefinden", value: "lifestyle" },
+          { id: "creative", label: "Kreativität und Kunst", value: "creative" },
+          { id: "sports", label: "Sport und Fitness", value: "sports" },
+          { id: "travel", label: "Reisen und Abenteuer", value: "travel" },
+          { id: "gaming", label: "Gaming", value: "gaming" },
+          { id: "news", label: "Nachrichten und Zeitgeschehen", value: "news" },
+          { id: "other", label: "Sonstiges", value: "other" },
+        ],
+        multiple: true,
+        isSkippable: true,
+        hasOtherOption: true,
+        otherOptionPlaceholder: "Bitte nennen Sie Ihre Interessen ...",
+      },
+      {
+        stepId: "notification_preferences",
+        stepTitle: "Wie möchten Sie benachrichtigt werden?",
+        stepOptions: [
+          { id: "all", label: "Alle Benachrichtigungen", value: "all" },
+          { id: "important", label: "Nur wichtige", value: "important" },
+          { id: "minimal", label: "Nur das Nötigste", value: "minimal" },
+          { id: "none", label: "Keine", value: "none" },
+          { id: "other", label: "Sonstiges", value: "other" },
+        ],
+        multiple: false,
+        isSkippable: true,
+        hasOtherOption: true,
+        otherOptionPlaceholder: "Ihre Wünsche zu Benachrichtigungen ...",
+      },
+    ],
+  },
 };
 
 /**
  * Get questionnaire steps for a specific language
- * @param language - The language code ('en' or 'fr')
+ * @param language - The language code ('en', 'fr' or 'de')
  * @returns Array of questionnaire steps for the language
  */
 export const getQuestionnaireStepsByLanguage = (language: string): QuestionnaireStep[] => {

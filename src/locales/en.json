@@ -48,6 +48,10 @@
     "manageTodos": "Manage Todos",
     "appSettings": "App Settings"
   },
+  "coachmarks": {
+    "home_view_todos": "Jump straight into your todos from here.",
+    "home_settings": "Make the app yours — theme, profile, and more live in Settings."
+  },
   "todos": {
     "title": "My Todos",
     "subtitle": "Manage your tasks and stay organized",
@@ -83,7 +87,8 @@
       "title": "Language",
       "description": "Choose your preferred language",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     },
     "logout": "Logout",
     "profile": {
@@ -152,7 +157,8 @@
       "selectAll": "Select all that apply",
       "pleaseSpecify": "Please specify...",
       "english": "English",
-      "french": "Français"
+      "french": "Français",
+      "german": "Deutsch"
     }
   },
   "wire": {

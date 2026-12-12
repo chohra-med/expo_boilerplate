@@ -1,4 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { getDeviceLanguage } from "#root/config/device-language";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import type { OnboardingState, QuestionnaireAnswer, QuestionnaireResponse } from "../types";
 
 const initialState: OnboardingState = {
@@ -7,7 +9,7 @@ const initialState: OnboardingState = {
   isCompleted: false,
   questionnaireAnswers: {},
   userPreferences: {},
-  currentLanguage: "en",
+  currentLanguage: getDeviceLanguage(),
 };
 
 const onboardingSlice = createSlice({
@@ -129,7 +131,7 @@ const onboardingSlice = createSlice({
         }
       });
     },
-    setLanguage: (state, action: PayloadAction<"en" | "fr">) => {
+    setLanguage: (state, action: PayloadAction<SupportedLanguage>) => {
       state.currentLanguage = action.payload;
     },
     completeOnboarding: (state) => {

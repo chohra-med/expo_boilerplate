@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import { useAuth } from "#root/features/auth";
 import { setLanguage, setTheme } from "#root/store/app.slice";
 import { selectLanguage, selectThemeMode } from "#root/store/app-selector";
@@ -13,7 +14,7 @@ export const useSettings = () => {
   const { logout } = useAuth();
 
   const handleSetLanguage = useCallback(
-    (newLanguage: "en" | "fr") => {
+    (newLanguage: SupportedLanguage) => {
       dispatch(setLanguage(newLanguage));
       i18n.changeLanguage(newLanguage);
     },

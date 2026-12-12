@@ -34,7 +34,8 @@ describe("de.json", () => {
 
   it("keeps the same interpolation placeholders as en.json", () => {
     const mismatched = Object.keys(enFlat).filter(
-      (key) => key in deFlat && placeholders(enFlat[key]).join() !== placeholders(deFlat[key]).join()
+      (key) =>
+        key in deFlat && placeholders(enFlat[key]).join() !== placeholders(deFlat[key]).join()
     );
     expect(mismatched).toEqual([]);
   });

@@ -17,7 +17,7 @@ describe("German paywall config", () => {
 
   it("has the same features and trust badges count as English", () => {
     expect(de.features.map((feature) => feature.id)).toEqual(en.features.map((f) => f.id));
-    expect(de.trustBadges).toHaveLength(en.trustBadges.length);
+    expect(de.trustBadges?.length).toBe(en.trustBadges?.length);
   });
 
   it("has the same A/B variants as English", () => {
@@ -26,16 +26,16 @@ describe("German paywall config", () => {
     );
   });
 
-  it.each(["control", "variant_a", "variant_b", "variant_c"])(
-    "resolves variant %s in German",
-    (variant) => {
-      const config = getPaywallConfigForVariant(variant, "de");
-      expect(config.title).toBe(
-        (paywallVariantsByLanguage.de[variant].title as string) ?? de.title
-      );
-      expect(config.title).not.toBe(getPaywallConfigForVariant(variant, "en").title);
-    }
-  );
+  it.each([
+    "control",
+    "variant_a",
+    "variant_b",
+    "variant_c",
+  ])("resolves variant %s in German", (variant) => {
+    const config = getPaywallConfigForVariant(variant, "de");
+    expect(config.title).toBe((paywallVariantsByLanguage.de[variant].title as string) ?? de.title);
+    expect(config.title).not.toBe(getPaywallConfigForVariant(variant, "en").title);
+  });
 
   it("falls back to English for an unknown language code", () => {
     const unknown = "xx" as unknown as "en";

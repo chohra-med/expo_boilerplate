@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import { useAppDispatch, useAppSelector } from "#root/store/store";
 import {
   selectCurrentLanguage,
@@ -76,7 +77,7 @@ export const useOnboarding = () => {
   );
 
   const handleSetLanguage = useCallback(
-    (language: "en" | "fr") => {
+    (language: SupportedLanguage) => {
       dispatch(setLanguage(language));
       i18n.changeLanguage(language);
     },

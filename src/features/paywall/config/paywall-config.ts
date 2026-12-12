@@ -4,6 +4,7 @@
  * Reference: https://qonversion.io/blog/paywall-design-uiux-examples/
  */
 
+import type { SupportedLanguage } from "#root/config/supported-languages";
 import type { Theme } from "#root/ui/style/theme";
 
 export interface PaywallFeature {
@@ -69,7 +70,7 @@ export interface PaywallConfig {
  * Paywall Configuration by Language
  * Multi-language support for paywall content
  */
-export type PaywallConfigByLanguage = Record<"en" | "fr", PaywallConfig>;
+export type PaywallConfigByLanguage = Record<SupportedLanguage, PaywallConfig>;
 
 /**
  * Default Paywall Configuration by Language
@@ -228,12 +229,89 @@ export const defaultPaywallConfigByLanguage: PaywallConfigByLanguage = {
     // Default: Allow skipping without trial
     canContinueWithoutTrial: true,
   },
+  de: {
+    // Visual Design
+    backgroundColor: "background",
+    primaryColor: "primary",
+    textColor: "text",
+    accentColor: "secondary",
+    backgroundImage:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=1600&fit=crop&q=80",
+
+    // Content
+    title: "Premium-Funktionen freischalten",
+    subtitle: "Erhalten Sie Zugriff auf exklusive Inhalte und Funktionen",
+    description: "Schließen Sie sich Tausenden Nutzern an, die Premium bereits genießen",
+
+    // Features List
+    features: [
+      {
+        id: "unlimited",
+        icon: "✨",
+        title: "Unbegrenzter Zugriff",
+        description: "Nutzen Sie alle Premium-Funktionen ohne Einschränkungen",
+      },
+      {
+        id: "ad-free",
+        icon: "🚫",
+        title: "Werbefrei",
+        description: "Nutzen Sie die App ohne Unterbrechungen",
+      },
+      {
+        id: "priority",
+        icon: "⭐",
+        title: "Bevorzugter Support",
+        description: "Erhalten Sie schneller Hilfe von unserem Team",
+      },
+      {
+        id: "exclusive",
+        icon: "🎁",
+        title: "Exklusive Inhalte",
+        description: "Zugang zu Inhalten, die nur Premium-Mitgliedern offenstehen",
+      },
+    ],
+
+    // CTA Button
+    ctaButtonText: "Kostenlos testen",
+    ctaButtonVariant: "primary",
+    restoreButtonText: "Käufe wiederherstellen",
+
+    // Social Proof
+    showSocialProof: true,
+    socialProofText: "Über 10.000 Premium-Nutzer vertrauen uns",
+
+    // Trust Indicators
+    showTrustBadges: true,
+    trustBadges: ["Jederzeit kündbar", "Sichere Zahlung", "7 Tage kostenlos testen"],
+
+    // Pricing Display
+    showPricing: true,
+    highlightBestValue: true,
+
+    // Skip Option
+    allowSkip: true,
+    skipButtonText: "Vielleicht später",
+
+    // Trial Reminders
+    trialReminders: {
+      enabled: true,
+      twoDayReminderTitle: "Ihre Testphase endet in 2 Tagen!",
+      twoDayReminderBody:
+        "Verpassen Sie die Premium-Funktionen nicht. Abonnieren Sie jetzt, um sie weiter zu nutzen.",
+      oneDayReminderTitle: "Letzter Tag Ihrer Testphase!",
+      oneDayReminderBody:
+        "Ihre Testphase endet morgen. Abonnieren Sie, um Premium weiter zu nutzen.",
+    },
+
+    // Default: Allow skipping without trial
+    canContinueWithoutTrial: true,
+  },
 };
 
 /**
  * Get default paywall config for a language
  */
-export const getDefaultPaywallConfig = (language: "en" | "fr" = "en"): PaywallConfig => {
+export const getDefaultPaywallConfig = (language: SupportedLanguage = "en"): PaywallConfig => {
   return defaultPaywallConfigByLanguage[language] || defaultPaywallConfigByLanguage.en;
 };
 
@@ -242,7 +320,7 @@ export const getDefaultPaywallConfig = (language: "en" | "fr" = "en"): PaywallCo
  * Different configurations for testing paywall effectiveness
  */
 export const paywallVariantsByLanguage: Record<
-  "en" | "fr",
+  SupportedLanguage,
   Record<string, Partial<PaywallConfig>>
 > = {
   en: {
@@ -354,6 +432,58 @@ export const paywallVariantsByLanguage: Record<
       showTrustBadges: false,
     },
   },
+  de: {
+    control: {
+      title: "Premium-Funktionen freischalten",
+      subtitle: "Erhalten Sie Zugriff auf exklusive Inhalte und Funktionen",
+      description: "Schließen Sie sich Tausenden Nutzern an, die Premium bereits genießen",
+    },
+    variant_a: {
+      title: "Erleben Sie mehr",
+      subtitle: "Alles, was Sie zum Erfolg brauchen",
+      description: "Schalten Sie leistungsstarke Funktionen frei, mit denen Sie mehr erreichen",
+      features: [
+        {
+          id: "unlimited",
+          icon: "✨",
+          title: "Alles unbegrenzt",
+          description: "Keine Limits, keine Einschränkungen, einfach mehr Produktivität",
+        },
+        {
+          id: "ad-free",
+          icon: "🚫",
+          title: "Keine Ablenkung",
+          description: "Konzentrieren Sie sich auf das Wesentliche, ganz ohne Werbung",
+        },
+        {
+          id: "priority",
+          icon: "⭐",
+          title: "VIP-Support",
+          description: "Bevorzugter Support rund um die Uhr von unserem Expertenteam",
+        },
+        {
+          id: "exclusive",
+          icon: "🎁",
+          title: "Früher Zugang",
+          description: "Testen Sie neue Funktionen und Updates als Erste oder Erster",
+        },
+      ],
+    },
+    variant_b: {
+      title: "Starten Sie Ihre Premium-Reise",
+      subtitle: "Mehr erledigen, schneller",
+      description: "Premium-Mitglieder sparen im Schnitt 5 Stunden pro Woche",
+      ctaButtonText: "Premium gratis testen",
+      socialProofText: "Über 50.000 Nutzer sind diesen Monat umgestiegen",
+    },
+    variant_c: {
+      title: "Jetzt Premium",
+      subtitle: "Das volle Potenzial entfalten",
+      description: "Alle Funktionen. Keine Limits. Jederzeit kündbar.",
+      showSocialProof: false,
+      showTrustBadges: false,
+    },
+  },
 };
 
 /**
@@ -361,7 +491,7 @@ export const paywallVariantsByLanguage: Record<
  */
 export const getPaywallConfigForVariant = (
   variant: string,
-  language: "en" | "fr" = "en"
+  language: SupportedLanguage = "en"
 ): PaywallConfig => {
   const baseConfig = getDefaultPaywallConfig(language);
   const variants = paywallVariantsByLanguage[language] || paywallVariantsByLanguage.en;

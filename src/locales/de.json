@@ -49,8 +49,8 @@
     "appSettings": "App-Einstellungen"
   },
   "coachmarks": {
-    "home_view_todos": "Springen Sie von hier direkt zu Ihren Aufgaben.",
-    "home_settings": "Machen Sie die App zu Ihrer eigenen: Design, Profil und mehr finden Sie in den Einstellungen."
+    "home_view_todos": "Direkt zu Ihren Aufgaben springen.",
+    "home_settings": "Design, Profil und mehr finden Sie in den Einstellungen."
   },
   "todos": {
     "title": "Meine Aufgaben",

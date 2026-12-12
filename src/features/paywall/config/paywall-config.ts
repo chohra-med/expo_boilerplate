@@ -240,8 +240,8 @@ export const defaultPaywallConfigByLanguage: PaywallConfigByLanguage = {
 
     // Content
     title: "Premium-Funktionen freischalten",
-    subtitle: "Erhalten Sie Zugriff auf exklusive Inhalte und Funktionen",
-    description: "Schließen Sie sich Tausenden Nutzern an, die Premium bereits genießen",
+    subtitle: "Exklusive Inhalte und Funktionen für Sie",
+    description: "Tausende nutzen Premium bereits",
 
     // Features List
     features: [
@@ -435,8 +435,8 @@ export const paywallVariantsByLanguage: Record<
   de: {
     control: {
       title: "Premium-Funktionen freischalten",
-      subtitle: "Erhalten Sie Zugriff auf exklusive Inhalte und Funktionen",
-      description: "Schließen Sie sich Tausenden Nutzern an, die Premium bereits genießen",
+      subtitle: "Exklusive Inhalte und Funktionen für Sie",
+      description: "Tausende nutzen Premium bereits",
     },
     variant_a: {
       title: "Erleben Sie mehr",
@@ -465,12 +465,12 @@ export const paywallVariantsByLanguage: Record<
           id: "exclusive",
           icon: "🎁",
           title: "Früher Zugang",
-          description: "Testen Sie neue Funktionen und Updates als Erste oder Erster",
+          description: "Testen Sie neue Funktionen und Updates vor allen anderen",
         },
       ],
     },
     variant_b: {
-      title: "Starten Sie Ihre Premium-Reise",
+      title: "Jetzt mit Premium starten",
       subtitle: "Mehr erledigen, schneller",
       description: "Premium-Mitglieder sparen im Schnitt 5 Stunden pro Woche",
       ctaButtonText: "Premium gratis testen",

@@ -39,8 +39,8 @@ export const MainSettingsScreen: React.FC = () => {
    * @param value - The selected language value
    */
   const handleLanguageSelect = useCallback(
-    (value: string) => {
-      setLanguage(value as SupportedLanguage);
+    (value: SupportedLanguage) => {
+      setLanguage(value);
     },
     [setLanguage]
   );

@@ -4,8 +4,6 @@
 
 **The AI-first React Native + Expo boilerplate.**
 
-_Part of [**Wire AI**](https://getwireai.com), the AI-native growth engineer for mobile apps._
-
 Feature-first architecture, TypeScript strict, auth, i18n, theming, Redux Toolkit, and Expo SDK 58 with the New Architecture. Structured so Cursor, Claude Code, and Antigravity generate consistent code without hallucinating your patterns.
 
 [![license](https://img.shields.io/github/license/chohra-med/expo_boilerplate.svg)](LICENSE)
@@ -25,7 +23,7 @@ Sponsored by [AI Mobile Launcher](https://aimobilelauncher.com?utm_source=github
 
 Most React Native starters give you a blank canvas. That's fine for a side project — it's a liability on production work or when you're using AI coding tools.
 
-After 7 years of shipping React Native apps — enterprise clients, health tech, coaching platforms — I kept rebuilding the same foundation from scratch. Authentication, onboarding, theming, i18n, state management, folder structure, TypeScript config. Every time.
+After 9 years of shipping React Native apps (enterprise clients, health tech, coaching platforms), I kept rebuilding the same foundation from scratch. Authentication, onboarding, theming, i18n, state management, folder structure, TypeScript config. Every time.
 
 This is that foundation, extracted and open-sourced.
 
